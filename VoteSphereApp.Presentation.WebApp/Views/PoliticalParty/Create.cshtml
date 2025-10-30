@@ -1,0 +1,47 @@
+﻿@model CreatePoliticalPartyViewModel;
+
+<div class="container-fluid">
+    <div>
+        <h1>Register New Political Party</h1>
+    </div>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" id="nameInput" aria-describedby="nameHelp" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <input asp-for="Description" class="form-control" id="descriptionInput" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Acronym" class="form-label">Acronym</label>
+            <input asp-for="Acronym" class="form-control" id="acronymInput" />
+            <span asp-validation-for="Acronym" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Logo" class="form-label">Logo Image</label>
+            <input asp-for="Logo" class="form-control" id="usernameInput" />
+            <span asp-validation-for="Logo" class="text-danger"></span>
+        </div>
+        <div class="text-end">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-outline-primary">Submit</button>
+        </div>
+    </form>
+
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

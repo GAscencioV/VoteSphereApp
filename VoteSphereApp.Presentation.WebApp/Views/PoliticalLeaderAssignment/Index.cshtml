@@ -1,0 +1,48 @@
+﻿@model ICollection<UserViewModel>
+
+<h1>All Political Leader With Party</h1>
+<div class="container-fluid mb-3 text-end">
+    <a class="btn btn-outline-primary" asp-action="Assign">New Assignment</a>
+</div>
+
+
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">User</th>
+                <th scope="col">Political Party</th>
+                <th scope="col">Actions</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (UserViewModel user in Model)
+            {
+                <tr>
+                    <td>@user.Name</td>
+                    <td>@user.PoliticalParty.Acronym</td>
+                    <td>
+                        <a class="btn btn-outline-danger" asp-action="Unassign" asp-route-Id=@user.Id>Delete</a>
+                        
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

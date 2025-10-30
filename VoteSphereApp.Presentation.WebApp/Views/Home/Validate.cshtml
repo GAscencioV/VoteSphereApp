@@ -1,0 +1,39 @@
+﻿@model ValidateDNIImageViewModel;
+
+<div class="container-fluid">
+    <div>
+        <h1>Welcome dear @Model.Citizen.Name.</h1>
+    </div>
+    <form asp-action="Validate" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Citizen.Id" />
+        <input type="hidden" asp-for="Citizen.IsActive" />
+        <input type="hidden" asp-for="Citizen.Name" />
+        <input type="hidden" asp-for="Citizen.LastName" />
+        <input type="hidden" asp-for="Citizen.DNI" />
+        <input type="hidden" asp-for="Citizen.Email" />
+
+        <div class="mb-3">
+            <label asp-for="DNIImage" class="form-label">DNI Image</label>
+            <input asp-for="DNIImage" class="form-control" id="acronymInput" />
+            <span asp-validation-for="DNIImage" class="text-danger"></span>
+        </div>
+        <div class="text-end">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-outline-primary">Submit</button>
+        </div>
+    </form>
+
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

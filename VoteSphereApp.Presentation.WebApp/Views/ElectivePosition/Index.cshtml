@@ -1,0 +1,50 @@
+﻿@model ICollection<ElectivePositionViewModel>
+
+<h1>All Elective Positions</h1>
+<div class="container-fluid mb-3 text-end">
+    <a class="btn btn-outline-primary" asp-action="Create">New Elective Position</a>
+</div>
+
+
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Status</th>
+                <th scope="col">Description</th>
+                <th scope="col">Actions</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (ElectivePositionViewModel electivePosition in Model)
+            {
+                <tr>
+                    <td>@electivePosition.Name</td>
+                    <td class="bg-@(electivePosition.IsActive ? "success-subtle" : "danger-subtle")">@(electivePosition.IsActive ? "Active" : "Inactive")</td>
+                    <td>@electivePosition.Description</td>
+                    <td>
+                        <a class="btn btn-outline-warning" asp-action="Edit" asp-route-Id=@electivePosition.Id>Edit</a>
+                        <a class="btn btn-outline-@(electivePosition.IsActive ? "danger" : "success")" asp-action="ChangeStatus" asp-route-Id=@electivePosition.Id>@(electivePosition.IsActive ? "Deactivate" : "Activate")</a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

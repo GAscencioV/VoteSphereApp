@@ -1,0 +1,28 @@
+﻿@model ICollection<BallotViewModel>
+
+<div class="container">
+    <h1>Select Candidate</h1>
+    <div class="row">
+
+    @foreach (BallotViewModel viewModel in Model)
+    {
+            <div class="col-sm mt-4">
+                <div class="card" style="width: 18rem;">
+                    <img src="@Url.Content("~/" + viewModel.Candidate.ProfileImage)" class="card-img-top" alt="Candidate Image">
+                    <div class="card-body">
+                        <h5 class="card-title">@viewModel.Candidate.Name @viewModel.Candidate.LastName</h5>
+                        <img src="@Url.Content("~/" + viewModel.PoliticalParty.Logo)"
+                             alt="Political Party Image"
+                             style="width: 45px; height: 45px"
+                             class="rounded me-0 mb-0" />
+                        <a asp-action="SaveVote" asp-route-Id=@viewModel.Id class="btn btn-primary">Choose this @viewModel.ElectivePosition.Name</a>
+                    </div>
+                </div>
+            </div>
+        
+    }
+
+    </div>
+</div>
+
+

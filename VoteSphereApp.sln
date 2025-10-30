@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36109.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{D1B03F6A-5BBB-4E8A-8A11-0F34F75542AB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{17ED7795-78D5-4CC1-8D20-E85C75059658}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{3EAFF0C9-62E3-4170-A803-D7E3E4A56235}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoteSphereApp.Core.Domain", "VoteSphereApp.Core.Domain\VoteSphereApp.Core.Domain.csproj", "{C757076F-E3C3-476A-AECD-5D6A955A255C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoteSphereApp.Core.Application", "VoteSphereApp.Core.Application\VoteSphereApp.Core.Application.csproj", "{E6E402B3-072F-4710-B818-C7EBC89C941C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoteSphereApp.Presentation.WebApp", "VoteSphereApp.Presentation.WebApp\VoteSphereApp.Presentation.WebApp.csproj", "{1268E41B-D6FF-4CEE-B44E-CE7A13EFEE31}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoteSphereApp.Infrastructure.Persistence", "VoteSphereApp.Infrastructure.Persistence\VoteSphereApp.Infrastructure.Persistence.csproj", "{269E5457-FB2A-4583-B094-E3998531DE53}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C757076F-E3C3-476A-AECD-5D6A955A255C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C757076F-E3C3-476A-AECD-5D6A955A255C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C757076F-E3C3-476A-AECD-5D6A955A255C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C757076F-E3C3-476A-AECD-5D6A955A255C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E6E402B3-072F-4710-B818-C7EBC89C941C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6E402B3-072F-4710-B818-C7EBC89C941C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6E402B3-072F-4710-B818-C7EBC89C941C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6E402B3-072F-4710-B818-C7EBC89C941C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1268E41B-D6FF-4CEE-B44E-CE7A13EFEE31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1268E41B-D6FF-4CEE-B44E-CE7A13EFEE31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1268E41B-D6FF-4CEE-B44E-CE7A13EFEE31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1268E41B-D6FF-4CEE-B44E-CE7A13EFEE31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{269E5457-FB2A-4583-B094-E3998531DE53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{269E5457-FB2A-4583-B094-E3998531DE53}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{269E5457-FB2A-4583-B094-E3998531DE53}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{269E5457-FB2A-4583-B094-E3998531DE53}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D1B03F6A-5BBB-4E8A-8A11-0F34F75542AB} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{17ED7795-78D5-4CC1-8D20-E85C75059658} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{3EAFF0C9-62E3-4170-A803-D7E3E4A56235} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{C757076F-E3C3-476A-AECD-5D6A955A255C} = {D1B03F6A-5BBB-4E8A-8A11-0F34F75542AB}
+		{E6E402B3-072F-4710-B818-C7EBC89C941C} = {D1B03F6A-5BBB-4E8A-8A11-0F34F75542AB}
+		{1268E41B-D6FF-4CEE-B44E-CE7A13EFEE31} = {3EAFF0C9-62E3-4170-A803-D7E3E4A56235}
+		{269E5457-FB2A-4583-B094-E3998531DE53} = {17ED7795-78D5-4CC1-8D20-E85C75059658}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A51A3E9D-FE1B-40FD-8FFC-7D58DEAA445D}
+	EndGlobalSection
+EndGlobal

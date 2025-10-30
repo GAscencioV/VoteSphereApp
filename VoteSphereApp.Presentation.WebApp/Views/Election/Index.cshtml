@@ -1,0 +1,75 @@
+﻿@model ICollection<ElectionViewModel>
+
+@{
+    var activeElection = Model.FirstOrDefault(e => e.IsActive);
+    var inactiveElections = Model.Where(e => !e.IsActive).ToList();
+}
+
+
+<h1>All Elections</h1>
+@if (activeElection == null)
+{
+    <div class="container-fluid mb-3 text-end">
+        <a class="btn btn-outline-primary" asp-action="Create">New Election</a>
+    </div>
+}
+
+
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Date</th>
+                <th scope="col">Total of Political Parties</th>
+                <th scope="col">Total of Elective Positions</th>
+                <th scope="col">Actions</th>
+                <th scope="col"></th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @if(activeElection != null)
+            {
+                <tr>
+                    <td>@activeElection.Name</td>
+                    <td>@activeElection.Date</td>
+                    <td>@activeElection.PoliticalParties.Count</td>
+                    <td>@activeElection.ElectionPositions.Count</td>
+                    <td>
+                        <a class="btn btn-outline-danger" asp-action="End" asp-route-Id=@activeElection.Id>End</a>
+                        
+                    </td>
+                    <td style="width: 60px; height: 45px" class="text-center"><p class="bg-success-subtle rounded rounded-pill">Active</p></td>
+                </tr>
+            }
+            @foreach (ElectionViewModel election in inactiveElections)
+            {
+                <tr>
+                    <td>@election.Name</td>
+                    <td>@election.Date</td>
+                    <td>@election.PoliticalParties.Count</td>
+                    <td>@election.ElectionPositions.Count</td>
+                    <td>
+                        <a class="btn btn-outline-light" asp-action="Edit" asp-route-Id=@election.Id>Get Result</a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

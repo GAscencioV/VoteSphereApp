@@ -1,0 +1,35 @@
+﻿@model CandidateViewModel
+
+
+<div>
+    <form asp-action="Unassign" method="post" class="align-items-center">
+        <input type="hidden" asp-for="PoliticalPartyId" />
+        <input type="hidden" asp-for="Name" />
+        <input type="hidden" asp-for="LastName" />
+        <input type="hidden" asp-for="IsActive" />
+        <input type="hidden" asp-for="ProfileImage" />
+        <div class="card w-50 mx-auto">
+            <div class="card-header bg-danger text-white text">
+                Confirm Remove Association
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">This action will remove the elective position assigned  to @Model.Name. Do you wish to continue? </h5>
+                <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+                <button type="submit" class="btn btn-outline-primary">Submit</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

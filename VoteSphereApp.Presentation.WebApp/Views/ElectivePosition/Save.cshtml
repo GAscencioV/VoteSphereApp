@@ -1,0 +1,43 @@
+﻿@model SaveElectivePositionViewModel;
+
+@{
+    bool isEditing = Model.Id != null ? true : false;
+}
+
+
+<div class="container-fluid">
+    <div>
+        <h1>@(isEditing ? $"Edit Elective Position" : "Register New Elective Position")</h1>
+    </div>
+    <form asp-action="@(isEditing ? "Edit" : "Create")" method="post">
+        <input type="hidden" asp-for="IsActive" />
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" id="nameInput" aria-describedby="nameHelp" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <input asp-for="Description" class="form-control" id="isoCodeInput" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="text-end">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-outline-primary">Submit</button>
+        </div>
+    </form>
+
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

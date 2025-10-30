@@ -1,0 +1,53 @@
+﻿@model SaveCitizenViewModel
+
+@{
+    bool isEditing = Model.Id != null ? true : false;
+}
+
+
+<div class="container-fluid">
+    <div>
+        <h1>@(isEditing ? $"Edit Citizen" : "Register New Citizen")</h1>
+    </div>
+    <form asp-action="@(isEditing ? "Edit" : "Create")" method="post">
+        <input type="hidden" asp-for="IsActive" />
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" id="nameInput" aria-describedby="nameHelp" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="LastName" class="form-label">LastName</label>
+            <input asp-for="LastName" class="form-control" id="lastNameInput" aria-describedby="lastNameHelp" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" id="emailInput" aria-describedby="emailHelp" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="DNI" class="form-label">DNI</label>
+            <input asp-for="DNI" class="form-control" id="nameInput" aria-describedby="nameHelp" />
+            <span asp-validation-for="DNI" class="text-danger"></span>
+        </div>
+        <div class="text-end">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-outline-primary">Submit</button>
+        </div>
+    </form>
+
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

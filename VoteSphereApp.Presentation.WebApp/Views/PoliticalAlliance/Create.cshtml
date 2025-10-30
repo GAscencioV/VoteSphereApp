@@ -1,0 +1,41 @@
+﻿@model CreatePoliticalAllianceRelationshipViewModel
+
+<div class="container-fluid">
+    <div>
+        <h1>Request Alliance</h1>
+    </div>
+    <form asp-action="Create" method="post">
+        <div class="row">
+            <div class="mb-3 col">
+                <label asp-for="InvitedPoliticalPartyId" class="form-label">User</label>
+                <select asp-for="InvitedPoliticalPartyId" class="form-select mb-3">
+                    @foreach (PoliticalPartyViewModel politicalParty in ViewBag.PoliticalParties)
+                    {
+                        <option value="@politicalParty.Id">@politicalParty.Name</option>
+                    }
+
+                </select>
+                <span asp-validation-for="InvitedPoliticalPartyId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="text-end">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-outline-primary">Submit</button>
+        </div>
+    </form>
+
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

@@ -1,0 +1,59 @@
+﻿@model ICollection<CandidateViewModel>
+
+<h1>All Candidates</h1>
+<div class="container-fluid mb-3 text-end">
+    <a class="btn btn-outline-primary" asp-action="Create">New Candidate</a>
+</div>
+
+
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Lastname</th>
+                <th scope="col">Profile Image</th>
+                <th scope="col">Elective Position</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (CandidateViewModel candidate in Model)
+            {
+                <tr>
+                    <td>@candidate.Name</td>
+                    <td>@candidate.LastName</td>
+                    <td>
+                        <img src="@candidate.ProfileImage"
+                             alt="Political Party Image"
+                             style="width: 45px; height: 45px"
+                             class="rounded" />
+                    </td>
+                    <td>@(candidate.ElectivePositionId != null ? candidate.ElectivePosition.Name : "No Position Assigned")</td>
+                    <td class="bg-@(candidate.IsActive ? "success-subtle" : "danger-subtle")">@(candidate.IsActive ? "Active" : "Inactive")</td>
+                    <td>
+                        <a class="btn btn-outline-warning" asp-action="Edit" asp-route-Id=@candidate.Id>Edit</a>
+                        <a class="btn btn-outline-@(candidate.IsActive ? "danger" : "success")" asp-action="ChangeStatus" asp-route-Id=@candidate.Id>@(candidate.IsActive ? "Deactivate" : "Activate")</a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}

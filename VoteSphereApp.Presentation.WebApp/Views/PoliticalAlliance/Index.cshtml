@@ -1,0 +1,125 @@
+﻿@model MainPoliticalAllianceViewModels
+@inject IUserSession userSession
+
+@{
+    var user = userSession.GetUserSession();
+}
+
+<h1>All Pendings</h1>
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Acronym</th>
+                <th scope="col">Requirement Date</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (PoliticalAllianceRelationshipViewModel viewModel in Model.AllPendings)
+            {
+                <tr>
+                    <td>@viewModel.MainPoliticalParty.Name</td>
+                    <td>@viewModel.MainPoliticalParty.Acronym</td>
+                    <td>@viewModel.ProcessDate</td>
+                    <td>
+                        <a class="btn btn-outline-success" asp-action="Accept" asp-route-Id=@viewModel.Id>Accept</a>
+                        <a class="btn btn-outline-success" asp-action="Accept" asp-route-Id=@viewModel.Id>Accept</a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+<h1>All Sent</h1>
+<div class="container-fluid mb-3 text-end">
+    <a class="btn btn-outline-primary" asp-action="Create">New Alliance</a>
+</div>
+
+
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Acronym</th>
+                <th scope="col">Requirement Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (PoliticalAllianceRelationshipViewModel viewModel in Model.AllSent)
+            {
+                <tr>
+                    <td>@viewModel.InvitedPoliticalParty.Name</td>
+                    <td>@viewModel.InvitedPoliticalParty.Acronym</td>
+                    <td>@viewModel.ProcessDate</td>
+                    <td>@viewModel.Status</td>
+                    <td>
+                        <a class="btn btn-outline-danger" asp-action="Delete" asp-route-Id=@viewModel.Id>Delete</a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+<h1>All Allies</h1>
+<div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Acronym</th>
+                <th scope="col">Acceptance Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (PoliticalAllianceRelationshipViewModel viewModel in Model.AllAllies)
+            {
+                if(viewModel.MainPoliticalParty.Id != user.Id.ToString())
+                {
+                    <tr>
+                        <td>@viewModel.MainPoliticalParty.Name</td>
+                        <td>@viewModel.MainPoliticalParty.Acronym</td>
+                        <td>@viewModel.ProcessDate</td>
+
+                    </tr>
+                }
+                else
+                {
+                    <tr>
+                        <td>@viewModel.InvitedPoliticalParty.Name</td>
+                        <td>@viewModel.InvitedPoliticalParty.Acronym</td>
+                        <td>@viewModel.ProcessDate</td>
+
+                    </tr>
+                }
+
+
+            }
+
+        </tbody>
+    </table>
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <div class="position-fixed top-0 end-0">
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <p>
+                @ViewBag.Message
+            </p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+}
